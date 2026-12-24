@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARG - Регистрация и Вход</title>
+  <meta property="og:title" content="регестрация в роблакс онлайн">
+  <meta property="og:description" content="😱😱😱">
+  <meta property="og:image" content="memes/catwatch.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARG">
+  <link rel="icon" href="images/swaga.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background-color: #181818;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      color: #ffffff;
+      padding: 24px 20px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      user-select: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 40px;
+      background-color: #181818;
+    }
+
+    .container {
+      background: #2a2a2a;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      padding: 30px 40px;
+      box-sizing: border-box;
+    }
+
+    nav {
+      display: flex;
+      border-bottom: 3px solid #444;
+    }
+
+    nav button {
+      flex: 1;
+      background: #2a2a2a;
+      border: none;
+      color: #e0e0e0;
+      font-weight: 700;
+      font-size: 1.25rem;
+      padding: 18px 0;
+      cursor: pointer;
+      transition: color 0.3s, border-bottom-color 0.3s, background-color 0.3s;
+      user-select: none;
+      border-bottom: 4px solid transparent;
+      font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    nav button.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+      background-color: #333;
+    }
+
+    nav button:hover:not(.active) {
+      background-color: #3a3a3a;
+    }
+
+    form {
+      padding: 30px 0 0 0;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      margin-top: 25px;
+      user-select: none;
+      color: #e0e0e0;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      border: 1.5px solid #555;
+      border-radius: 6px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      box-sizing: border-box;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #e0e0e0;
+      background-color: #2a2a2a;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: #1a73e8;
+      outline: none;
+      box-shadow: 0 0 8px rgba(26, 115, 232, 0.5);
+    }
+
+    .password-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      user-select: none;
+      color: #e0e0e0;
+      font-size: 1.2rem;
+    }
+
+    .toggle-password:focus {
+      outline: 2px solid #1a73e8;
+      border-radius: 4px;
+    }
+
+    .toggle-password svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .password-strength {
+      margin-top: 10px;
+      height: 14px;
+      border-radius: 7px;
+      background: #444;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .password-bar {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s;
+      background-color: #1a73e8;
+    }
+
+    .strength-text {
+      font-weight: 700;
+      margin-top: 8px;
+      user-select: none;
+      color: #e0e0e0;
+      min-height: 1.3em;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .strength-strong {
+      color: #188038;
+    }
+
+    .strength-weak {
+      color: #d93025;
+    }
+
+    .email-hint {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #e0e0e0;
+      margin-top: 6px;
+      user-select: none;
+    }
+
+    button.submit-btn {
+      margin-top: 35px;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: none;
+      background: #1a73e8;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 3px 7px rgba(26, 115, 232, 0.5);
+      transition: background-color 0.3s, box-shadow 0.3s;
+      font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    button.submit-btn:hover {
+      background: #1669c1;
+      box-shadow: 0 6px 14px rgba(22, 105, 193, 0.6);
+    }
+
+    .fun-message {
+      margin-top: 25px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1a73e8;
+      text-align: center;
+      user-select: none;
+      min-height: 1.6em;
+    }
+
+    form:not(.active) {
+      display: none;
+    }
+
+    .password-note {
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #e0e0e0;
+      text-align: center;
+      user-select: none;
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 20px 20px;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 25px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        font-size: 2rem;
+        padding: 16px 12px;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      nav button {
+        font-size: 1rem;
+        padding: 12px 0;
+      }
+
+      button.submit-btn {
+        font-size: 1.1rem;
+        padding: 14px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        font-size: 1rem;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+
+<link rel="stylesheet" href="assets/minichat.css" />
+<div class="minichat-icon" id="minichatIcon" title="Открыть чат поддержки">💬</div>
+<div class="minichat-window" id="minichatWindow" aria-live="polite" aria-label="Чат поддержки" role="region">
+  <div class="minichat-header" role="banner">
+    <img src="memes/ben.jpg" alt="Аватар специалиста" id="specialistAvatar" />
+    <div class="user-info">
+      <div class="name" id="specialistName">Ben</div>
+      <div class="status" id="specialistStatus">● Онлайн</div>
+    </div>
+  </div>
+  <div class="minichat-content">
+    <div class="specialists-list" id="specialistsList" role="list" aria-label="Список специалистов">
+      <!-- Специалисты будут добавлены скриптом -->
+    </div>
+    <div class="minichat-messages" id="minichatMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
+  </div>
+  <form class="minichat-input" id="minichatForm" onsubmit="return false;" role="search" style="display: flex;">
+    <input type="text" id="minichatInput" placeholder="Введите сообщение..." autocomplete="off" aria-label="Сообщение" />
+    <button type="submit" aria-label="Отправить сообщение">Отправить</button>
+  </form>
+</div>
+<script src="assets/minichat.js"></script>
+
+<body>
+  <header onclick="location.href='./index.html'">Swaga</header>
+  <main>
+    <div class="container">
+      <nav>
+        <button id="tab-register" class="active" type="button" aria-controls="form-register" aria-selected="true">Регистрация</button>
+        <button id="tab-login" type="button" aria-controls="form-login" aria-selected="false">Вход</button>
+      </nav>
+
+      <form id="form-register" class="active" autocomplete="off" novalidate>
+        <h2>Регистрация</h2>
+        <label for="reg-login">Имя</label>
+        <input id="reg-login" name="login" type="text" placeholder="Введите имя" required minlength="3" maxlength="20" />
+
+        <label for="reg-email">E-mail</label>
+        <input id="reg-email" name="email" type="email" placeholder="Введите почту" required />
+        <div class="email-hint">Можно не настоящую почту</div>
+
+        <label for="reg-password">Пароль</label>
+        <div class="password-container">
+          <input id="reg-password" name="password" type="password" placeholder="Введите пароль" required minlength="3" maxlength="50" aria-describedby="password-note" />
+          <button type="button" id="toggle-password" class="toggle-password" aria-pressed="false" aria-label="Показать пароль">
+            <!-- Иконка глазика (закрытый по умолчанию) -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </button>
+        </div>
+        <div id="password-note" class="password-note" aria-live="polite"></div>
+
+        <div class="password-strength" aria-hidden="true">
+          <div id="password-bar" class="password-bar"></div>
+        </div>
+        <div id="password-strength-text" class="strength-text"></div>
+
+        <label for="reg-password2">Подтверждение пароля</label>
+        <div class="password-container">
+          <input id="reg-password2" name="password2" type="password" placeholder="Повторите пароль" required minlength="3" maxlength="50" />
+          <button type="button" class="toggle-password" aria-pressed="false" aria-label="Показать пароль повторно">
+            <!-- Иконка глазика -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </button>
+        </div>
+
+        <label for="reg-gender">Гендер</label>
+        <select id="reg-gender" name="gender" required>
+          <option value="" disabled selected>Выберите ваш гендер</option>
+          <option value="sergay">Сергей</option>
+          <option value="non-binary">Небинарный</option>
+          <option value="binary">Бинарный</option>
+          <option value="anton">Антон</option>
+          <option value="cameramen">Камера мен</option>
+          <option value="transfomer">Трансформер</option>
+          <option value="bambulbi">Бамбелби</option>
+          <option value="dima">Дима</option>
+          <option value="transgender">Трансгендер</option>
+          <option value="krishovnik">Крыжовник</option>
+          <option value="tikva-vanial-raf-penka">Тыквенный ванильный раф с пенкой</option>
+          <option value="polygender">Полигендер</option>
+          <option value="polygon">Полигон</option>
+          <option value="genderless">Безгендерный</option>
+          <option value="smart-male-download-wallpaper">Умный человек скачать обои</option>
+          <option value="gender-questioning">Вопросительный гендер</option>
+          <option value="kotbaton">Кот Батон</option>
+          <option value="bratishkin">Братишкин</option>
+          <option value="za-svo">Zа СВО</option>
+          <option value="mox">Мох</option>
+          <option value="masculine">Маскулинный</option>
+          <option value="cisterna">Цистерна</option>
+          <option value="pidr">Пидр</option>
+          <option value="proton">Протон</option>
+          <option value="electron">Электрон</option>
+          <option value="netiron">Нейтрон</option>
+          <option value="vanial-raf">Ванильный раф</option>
+          <option value="olga">Оля</option>
+          <option value="ploskiymir">Плоский мир</option>
+          <option value="liza">Лиза</option>
+          <option value="maeseyshtangenshirkuli">Маясей Штанген Циркуль</option>
+          <option value="loleto">Лол это</option>
+          <option value="female">Женщина</option>
+          <option value="papich">Папич</option>
+          <option value="fehua">Феяхуа</option>
+          <option value="quantum-computer">Квантовый компьютер</option>
+          <option value="za-svo2">За СВО</option>
+          <option value="i">Я</option>
+          <option value="intergender">Интергендер</option>
+          <option value="anglosacks">Англосакс</option>
+          <option value="tututusahu">Тун-тун-тун саху</option>
+          <option value="chocolate-ninja">Шоколадный ниндзя</option>
+          <option value="tupay-tynka">Тупая тянка</option>
+          <option value="z">Z</option>
+          <option value="okak">Окак</option>
+          <option value="glad">Глад Валакас</option>
+          <option value="third-gender">Третий гендер</option>
+          <option value="andromeda">Андромеда</option>
+          <option value="tikva-vanial-raf">Тыквенный ванильный раф</option>
+          <option value="gender-applied">Применённый гендер</option>
+          <option value="bubble-tea-gender">Гендер пузырькового чая</option>
+          <option value="gender-neutral">Гендерно-нейтральный</option>
+          <option value="kopatich">Копатыч</option>
+          <option value="male">Мужчина</option>
+          <option value="helicopter">Вертолёт</option>
+          <option value="yasosubibu">Ясосу Бибу</option>
+          <option value="tralaleilatralala">Тралалейла Тралала</option>
+          <option value="dickcucumber">Дикий огурец</option>
+          <option value="michaeljaxan">Майкл Джаксан</option>
+          <option value="slavamarlow">Слава Марлоу</option>
+          <option value="ehhi">Эхх я</option>
+          <option value="sosal">Сосал</option>
+          <option value="eparesete">Ёпаресете</option>
+          <option value="da">Да</option>
+          <option value="nadeysiniktoneslishal">Надеюсь никто это не слышал</option>
+          <option value="nabolshomvosdushnomshare">На большом воздушном шаре</option>
+          <option value="mandarinogosveta">Мандариного цвета</option>
+          <option value="mistoboiprovodimetoleto">Мы с тобой проводим это лето</option>
+          <option value="nananana">На, на, на, на</option>
+          <option value="jacfresko">Жак Фреско</option>
+          <option value="simpledimple">Симпл Димпл</option>
+          <option value="netpopit">Нет Поп-ит</option>
+          <option value="shalchtonevsepoimut">Жаль, что не все поймут</option>
+          <option value="yaboishi">Я боюсь</option>
+          <option value="hagivagi2">Хаги Ваги</option>
+          <option value="devochkavansdaysposlednyparti">Девочка Уэнсдэй с последний парты</option>
+          <option value="napishutebepesnynonedlytopchartov">Напишу тебе песню, но не для топ чартов</option>
+          <option value="sigmaboy">Сигма бой</option>
+          <option value="barhitnitagi">Бархатные тяги</option>
+          <option value="happyhappyhappy">Happy Happy Happy</option>
+          <option value="elkiigolki">Ёлки иголки</option>
+          <option value="slavachtotisdelal">Слава что ты сделала</option>
+          <option value="etinamne">Эти на мне</option>
+          <option value="siplave">сыпь лаве</option>
+          <option value="sotnitnishnabekalve">сотни тыщ на бек алве</option>
+          <option value="sotnitnisukhotitkomne">сотни сук хотят ко мне</option>
+          <option value="sotnitnisukhotitkomney">сотни сук хотят камней</option>
+          <option value="kokdela">как дела</option>
+          <option value="kakdela">Как дела</option>
+          <option value="etonoviykadilak">Это новый кадилак</option>
+          <option value="delatdengi">Делать деньги</option>
+          <option value="delatdangi">делать Деньги</option>
+          <option value="delatdongi">делать деньги</option>
+          <option value="blyatvottak">Блять вот так</option>
+          <option value="mau">Мяу</option>
+          <option value="shailushai">Шайлушай</option>
+          <option value="lupa">Лупа</option>
+          <option value="pupa">Пупа</option>
+          <option value="zachemmnesolnshemonakko">Зачем мне солнце, Монакко?</option>
+          <option value="dlychegoskazhimneunasdrebe">Для чего скажи мне, унаселдобе?</option>
+          <option value="kogdatvoivsglidsvetityarko">Когда твой взгляд, светит ярко?</option>
+          <option value="vetomsmislanolieslitebyradomnet">В этом смысла ноль, если тебя рядом нет</option>
+          <option value="azazin">Азазин</option>
+          <option value="100500">+100500</option>
+          <option value="thisishorosho">this is хорошо</option>
+          <option value="senduk">Сыендук</option>
+          <option value="meddison">Мэддисон</option>
+          <option value="badcomdedian">Бед Комедиан</option>
+          <option value="buldshat">Булджать</option>
+          <option value="lololoshka">Лололошка</option>
+          <option value="aid">Аид</option>
+          <option value="mamix">Мамикс</option>
+          <option value="frost">Фрост</option>
+          <option value="superevgeha">Супер евгеха</option>
+          <option value="mistikilager">Мистик и лагер</option>
+          <option value="azlagor">Азлагор</option>
+          <option value="perpetuumworld">Перпетум или же Александер</option>
+          <option value="vilsocom">Вилском</option>
+          <option value="slivkishow">Сливки шоу</option>
+          <option value="slavamarloww">Слава Мэрлоу</option>
+          <option value="mariana">Марьяна Ро</option>
+          <option value="sashaspilberg">Саша Спилберг</option>
+          <option value="kseniysobchak">Ксения Собчак</option>
+          <option value="katyclapp">Катя Клэп</option>
+          <option value="klavakoka">Клава Кок</option>
+          <option value="kuplinov">Куплинов</option>
+          <option value="egorkrid">Егор Крид</option>
+          <option value="face">Фейс</option>
+          <option value="pharafon">Фараон</option>
+          <option value="timati">Тимати</option>
+          <option value="skriptonit">Скриптонит</option>
+          <option value="guf">Гуф</option>
+          <option value="choi">Цой</option>
+          <option value="basta">Баста</option>
+          <option value="chipinkos">Чипинкос</option>
+          <option value="dadadji">Дядя Джеай</option>
+          <option value="mcpohoronil">МС Похоронил</option>
+          <option value="vorovskaylapa">Воровская лапа</option>
+          <option value="garitopor">Гарри Топор</option>
+          <option value="jonnyboy">Джонибой</option>
+          <option value="hovanskiy">Хованский</option>
+          <option value="restorator">Ресторатор</option>
+          <option value="djarahov">Джарахов</option>
+          <option value="larin">Ларин</option>
+          <option value="romajoludi">Рома Жёлудь</option>
+          <option value="pashatehnik">Паша Техник</option>
+          <option value="ivangai">Ивангай</option>
+          <option value="litvin">Литвин</option>
+          <option value="mistermax">Мистер Макс</option>
+          <option value="misskaty">Мистер Кэти</option>
+          <option value="misterkbaka">Мистер бяка</option>
+          <option value="hagivagi">Хагги Ваги</option>
+          <option value="lego">Лего</option>
+          <option value="soldatiki">Солдатики</option>
+          <option value="kartochicherepaskinindza">Карточки черепашек ниндьзя</option>
+          <option value="kartochistarwars">Карточки стар варс</option>
+          <option value="pokemoni">Покемоны</option>
+          <option value="bionikli">Биониклы</option>
+          <option value="kartochichelovekapauka">Каточки человека паука</option>
+          <option value="soberiartema">Собери артёма</option>
+          <option value="humanfall">Хьюман фалл</option>
+          <option value="fallguys">Фалл гайс</option>
+          <option value="ganbist">Ган бист</option>
+          <option value="paintthetownred">Паинт ве таун ред</option>
+          <option value="superhot">Супер хот</option>
+          <option value="thestanlyparabel">Ве станли парабел</option>
+          <option value="minecraft">Майнкрафт</option>
+          <option value="darksouls">Дарк соус</option>
+          <option value="zelda">Зельда</option>
+          <option value="cs1i6">кс 1 и 6</option>
+          <option value="dota2">дота 2</option>
+          <option value="gta5online">гта 5 онлайн</option>
+          <option value="fortnite">фортнайт</option>
+          <option value="roblox">роблакс</option>
+          <option value="skyrim5">скайрим 5</option>
+          <option value="fallout4">фаллаут 4</option>
+          <option value="battelfild3">баттлфилд 3</option>
+          <option value="battelfild3hardline">баттлфилд 3 хард лайн</option>
+          <option value="callofdutymodernwarfeer2">калл оф дюти модерн варфеер 2</option>
+          <option value="geroi3">герои 3</option>
+          <option value="igridlymalchikov">игры для мальчиков</option>
+          <option value="igridlydevochek">игры для девочек</option>
+          <option value="harsofire4">хард оф файер 4</option>
+          <option value="civilizatio6">цивилизация 6</option>
+          <option value="victoria3">виктория 3</option>
+          <option value="residentvilladge">резидент вилладж</option>
+          <option value="minecraftbedrokedition">майнкрафт бедрок идшен</option>
+          <option value="clashofclans">клэш оф кланс</option>
+          <option value="pubgmobail">пабг</option>
+          <option value="flappybird">флаппи бёрд</option>
+          <option value="dodduljump">дудол джамп</option>
+          <option value="casik">казик</option>
+          <option value="pari">пари</option>
+          <option value="1xbet">один икс бет</option>
+          <option value="1xstavka">один икс ставка</option>
+          <option value="1win">он вин</option>
+          <option value="winline">вин лайн</option>
+          <option value="vulkan">вулкан</option>
+          <option value="360totalsecurity">360 тотал секьюрити</option>
+          <option value="amigo">Амиго</option>
+          <option value="yandex">Яндекс</option>
+          <option value="tankionline">Мир Танков</option>
+          <option value="warship">Варшипс</option>
+          <option value="mailru">Маил ру</option>
+          <option value="musicvkontakte">Музыка вконтакте</option>
+          <option value="250robacks">250 Робаксов</option>
+          <option value="0bitcoin">0 Биткоинов</option>
+          <option value="100vbacks">100 Ви баксы</option>
+          <option value="30gemov">30 Гемов</option>
+          <option value="64almazov">64 алмазов</option>
+          <option value="200goldikreseravrora">200 голды и крейсер аврора</option>
+          <option value="bitsotbibaydoctordreinoshekreditka">битсы от би бай доктор дре и нож кредитка</option>
+          <option value="lox">Лох</option>
+        </select>
+
+        <button class="submit-btn" type="submit">Зарегистрироваться</button>
+        <div id="register-msg" class="fun-message" role="alert" aria-live="polite"></div>
+      </form>
+
+      <form id="form-login" autocomplete="off" novalidate>
+        <h2>Вход</h2>
+        <label for="login-login">Имя</label>
+        <input id="login-login" name="login" type="text" placeholder="Ваше имя" required minlength="3" maxlength="20" />
+
+        <label for="login-password">Пароль</label>
+        <div class="password-container">
+          <input id="login-password" name="password" type="password" placeholder="Ваш пароль" required minlength="3" maxlength="50" />
+          <button type="button" class="toggle-password" aria-pressed="false" aria-label="Показать пароль">
+            <!-- Иконка глазика -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </button>
+        </div>
+
+        <label for="login-gender">Гендер</label>
+        <select id="login-gender" name="gender" required>
+          <option value="" disabled selected>Выберите ваш гендер</option>
+          <option value="sergay">Сергей</option>
+          <option value="non-binary">Небинарный</option>
+          <option value="binary">Бинарный</option>
+          <option value="anton">Антон</option>
+          <option value="cameramen">Камера мен</option>
+          <option value="transfomer">Трансформер</option>
+          <option value="bambulbi">Бамбелби</option>
+          <option value="dima">Дима</option>
+          <option value="transgender">Трансгендер</option>
+          <option value="krishovnik">Крыжовник</option>
+          <option value="tikva-vanial-raf-penka">Тыквенный ванильный раф с пенкой</option>
+          <option value="polygender">Полигендер</option>
+          <option value="polygon">Полигон</option>
+          <option value="genderless">Безгендерный</option>
+          <option value="smart-male-download-wallpaper">Умный человек скачать обои</option>
+          <option value="gender-questioning">Вопросительный гендер</option>
+          <option value="kotbaton">Кот Батон</option>
+          <option value="bratishkin">Братишкин</option>
+          <option value="za-svo">Zа СВО</option>
+          <option value="mox">Мох</option>
+          <option value="masculine">Маскулинный</option>
+          <option value="cisterna">Цистерна</option>
+          <option value="pidr">Пидр</option>
+          <option value="proton">Протон</option>
+          <option value="electron">Электрон</option>
+          <option value="netiron">Нейтрон</option>
+          <option value="vanial-raf">Ванильный раф</option>
+          <option value="olga">Оля</option>
+          <option value="ploskiymir">Плоский мир</option>
+          <option value="liza">Лиза</option>
+          <option value="maeseyshtangenshirkuli">Маясей Штанген Циркуль</option>
+          <option value="loleto">Лол это</option>
+          <option value="female">Женщина</option>
+          <option value="papich">Папич</option>
+          <option value="fehua">Феяхуа</option>
+          <option value="quantum-computer">Квантовый компьютер</option>
+          <option value="za-svo2">За СВО</option>
+          <option value="i">Я</option>
+          <option value="intergender">Интергендер</option>
+          <option value="anglosacks">Англосакс</option>
+          <option value="tututusahu">Тун-тун-тун саху</option>
+          <option value="chocolate-ninja">Шоколадный ниндзя</option>
+          <option value="tupay-tynka">Тупая тянка</option>
+          <option value="z">Z</option>
+          <option value="okak">Окак</option>
+          <option value="glad">Глад Валакас</option>
+          <option value="third-gender">Третий гендер</option>
+          <option value="andromeda">Андромеда</option>
+          <option value="tikva-vanial-raf">Тыквенный ванильный раф</option>
+          <option value="gender-applied">Применённый гендер</option>
+          <option value="bubble-tea-gender">Гендер пузырькового чая</option>
+          <option value="gender-neutral">Гендерно-нейтральный</option>
+          <option value="kopatich">Копатыч</option>
+          <option value="male">Мужчина</option>
+          <option value="helicopter">Вертолёт</option>
+          <option value="yasosubibu">Ясосу Бибу</option>
+          <option value="tralaleilatralala">Тралалейла Тралала</option>
+          <option value="dickcucumber">Дикий огурец</option>
+          <option value="michaeljaxan">Майкл Джаксан</option>
+          <option value="slavamarlow">Слава Марлоу</option>
+          <option value="ehhi">Эхх я</option>
+          <option value="sosal">Сосал</option>
+          <option value="eparesete">Ёпаресете</option>
+          <option value="da">Да</option>
+          <option value="nadeysiniktoneslishal">Надеюсь никто это не слышал</option>
+          <option value="nabolshomvosdushnomshare">На большом воздушном шаре</option>
+          <option value="mandarinogosveta">Мандариного цвета</option>
+          <option value="mistoboiprovodimetoleto">Мы с тобой проводим это лето</option>
+          <option value="nananana">На, на, на, на</option>
+          <option value="jacfresko">Жак Фреско</option>
+          <option value="simpledimple">Симпл Димпл</option>
+          <option value="netpopit">Нет Поп-ит</option>
+          <option value="shalchtonevsepoimut">Жаль, что не все поймут</option>
+          <option value="yaboishi">Я боюсь</option>
+          <option value="hagivagi2">Хаги Ваги</option>
+          <option value="devochkavansdaysposlednyparti">Девочка Уэнсдэй с последний парты</option>
+          <option value="napishutebepesnynonedlytopchartov">Напишу тебе песню, но не для топ чартов</option>
+          <option value="sigmaboy">Сигма бой</option>
+          <option value="barhitnitagi">Бархатные тяги</option>
+          <option value="happyhappyhappy">Happy Happy Happy</option>
+          <option value="elkiigolki">Ёлки иголки</option>
+          <option value="slavachtotisdelal">Слава что ты сделала</option>
+          <option value="etinamne">Эти на мне</option>
+          <option value="siplave">сыпь лаве</option>
+          <option value="sotnitnishnabekalve">сотни тыщ на бек алве</option>
+          <option value="sotnitnisukhotitkomne">сотни сук хотят ко мне</option>
+          <option value="sotnitnisukhotitkomney">сотни сук хотят камней</option>
+          <option value="kokdela">как дела</option>
+          <option value="kakdela">Как дела</option>
+          <option value="etonoviykadilak">Это новый кадилак</option>
+          <option value="delatdengi">Делать деньги</option>
+          <option value="delatdangi">делать Деньги</option>
+          <option value="delatdongi">делать деньги</option>
+          <option value="blyatvottak">Блять вот так</option>
+          <option value="mau">Мяу</option>
+          <option value="shailushai">Шайлушай</option>
+          <option value="lupa">Лупа</option>
+          <option value="pupa">Пупа</option>
+          <option value="zachemmnesolnshemonakko">Зачем мне солнце, Монакко?</option>
+          <option value="dlychegoskazhimneunasdrebe">Для чего скажи мне, унаселдобе?</option>
+          <option value="kogdatvoivsglidsvetityarko">Когда твой взгляд, светит ярко?</option>
+          <option value="vetomsmislanolieslitebyradomnet">В этом смысла ноль, если тебя рядом нет</option>
+          <option value="azazin">Азазин</option>
+          <option value="100500">+100500</option>
+          <option value="thisishorosho">this is хорошо</option>
+          <option value="senduk">Сыендук</option>
+          <option value="meddison">Мэддисон</option>
+          <option value="badcomdedian">Бед Комедиан</option>
+          <option value="buldshat">Булджать</option>
+          <option value="lololoshka">Лололошка</option>
+          <option value="aid">Аид</option>
+          <option value="mamix">Мамикс</option>
+          <option value="frost">Фрост</option>
+          <option value="superevgeha">Супер евгеха</option>
+          <option value="mistikilager">Мистик и лагер</option>
+          <option value="azlagor">Азлагор</option>
+          <option value="perpetuumworld">Перпетум или же Александер</option>
+          <option value="vilsocom">Вилском</option>
+          <option value="slivkishow">Сливки шоу</option>
+          <option value="slavamarloww">Слава Мэрлоу</option>
+          <option value="mariana">Марьяна Ро</option>
+          <option value="sashaspilberg">Саша Спилберг</option>
+          <option value="kseniysobchak">Ксения Собчак</option>
+          <option value="katyclapp">Катя Клэп</option>
+          <option value="klavakoka">Клава Кок</option>
+          <option value="kuplinov">Куплинов</option>
+          <option value="egorkrid">Егор Крид</option>
+          <option value="face">Фейс</option>
+          <option value="pharafon">Фараон</option>
+          <option value="timati">Тимати</option>
+          <option value="skriptonit">Скриптонит</option>
+          <option value="guf">Гуф</option>
+          <option value="choi">Цой</option>
+          <option value="basta">Баста</option>
+          <option value="chipinkos">Чипинкос</option>
+          <option value="dadadji">Дядя Джеай</option>
+          <option value="mcpohoronil">МС Похоронил</option>
+          <option value="vorovskaylapa">Воровская лапа</option>
+          <option value="garitopor">Гарри Топор</option>
+          <option value="jonnyboy">Джонибой</option>
+          <option value="hovanskiy">Хованский</option>
+          <option value="restorator">Ресторатор</option>
+          <option value="djarahov">Джарахов</option>
+          <option value="larin">Ларин</option>
+          <option value="romajoludi">Рома Жёлудь</option>
+          <option value="pashatehnik">Паша Техник</option>
+          <option value="ivangai">Ивангай</option>
+          <option value="litvin">Литвин</option>
+          <option value="mistermax">Мистер Макс</option>
+          <option value="misskaty">Мистер Кэти</option>
+          <option value="misterkbaka">Мистер бяка</option>
+          <option value="hagivagi">Хагги Ваги</option>
+          <option value="lego">Лего</option>
+          <option value="soldatiki">Солдатики</option>
+          <option value="kartochicherepaskinindza">Карточки черепашек ниндьзя</option>
+          <option value="kartochistarwars">Карточки стар варс</option>
+          <option value="pokemoni">Покемоны</option>
+          <option value="bionikli">Биониклы</option>
+          <option value="kartochichelovekapauka">Каточки человека паука</option>
+          <option value="soberiartema">Собери артёма</option>
+          <option value="humanfall">Хьюман фалл</option>
+          <option value="fallguys">Фалл гайс</option>
+          <option value="ganbist">Ган бист</option>
+          <option value="paintthetownred">Паинт ве таун ред</option>
+          <option value="superhot">Супер хот</option>
+          <option value="thestanlyparabel">Ве станли парабел</option>
+          <option value="minecraft">Майнкрафт</option>
+          <option value="darksouls">Дарк соус</option>
+          <option value="zelda">Зельда</option>
+          <option value="cs1i6">кс 1 и 6</option>
+          <option value="dota2">дота 2</option>
+          <option value="gta5online">гта 5 онлайн</option>
+          <option value="fortnite">фортнайт</option>
+          <option value="roblox">роблакс</option>
+          <option value="skyrim5">скайрим 5</option>
+          <option value="fallout4">фаллаут 4</option>
+          <option value="battelfild3">баттлфилд 3</option>
+          <option value="battelfild3hardline">баттлфилд 3 хард лайн</option>
+          <option value="callofdutymodernwarfeer2">калл оф дюти модерн варфеер 2</option>
+          <option value="geroi3">герои 3</option>
+          <option value="igridlymalchikov">игры для мальчиков</option>
+          <option value="igridlydevochek">игры для девочек</option>
+          <option value="harsofire4">хард оф файер 4</option>
+          <option value="civilizatio6">цивилизация 6</option>
+          <option value="victoria3">виктория 3</option>
+          <option value="residentvilladge">резидент вилладж</option>
+          <option value="minecraftbedrokedition">майнкрафт бедрок идшен</option>
+          <option value="clashofclans">клэш оф кланс</option>
+          <option value="pubgmobail">пабг</option>
+          <option value="flappybird">флаппи бёрд</option>
+          <option value="dodduljump">дудол джамп</option>
+          <option value="casik">казик</option>
+          <option value="pari">пари</option>
+          <option value="1xbet">один икс бет</option>
+          <option value="1xstavka">один икс ставка</option>
+          <option value="1win">он вин</option>
+          <option value="winline">вин лайн</option>
+          <option value="vulkan">вулкан</option>
+          <option value="360totalsecurity">360 тотал секьюрити</option>
+          <option value="amigo">Амиго</option>
+          <option value="yandex">Яндекс</option>
+          <option value="tankionline">Мир Танков</option>
+          <option value="warship">Варшипс</option>
+          <option value="mailru">Маил ру</option>
+          <option value="musicvkontakte">Музыка вконтакте</option>
+          <option value="250robacks">250 Робаксов</option>
+          <option value="0bitcoin">0 Биткоинов</option>
+          <option value="100vbacks">100 Ви баксы</option>
+          <option value="30gemov">30 Гемов</option>
+          <option value="64almazov">64 алмазов</option>
+          <option value="200goldikreseravrora">200 голды и крейсер аврора</option>
+          <option value="bitsotbibaydoctordreinoshekreditka">битсы от би бай доктор дре и нож кредитка</option>
+          <option value="lox">Лох</option>
+        </select>
+
+        <button class="submit-btn" type="submit">Войти</button>
+        <div id="login-msg" class="fun-message" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const tabRegister = document.getElementById('tab-register');
+    const tabLogin = document.getElementById('tab-login');
+    const formRegister = document.getElementById('form-register');
+    const formLogin = document.getElementById('form-login');
+    const registerMsg = document.getElementById('register-msg');
+    const loginMsg = document.getElementById('login-msg');
+
+    tabRegister.addEventListener('click', () => {
+      tabRegister.classList.add('active');
+      tabRegister.setAttribute('aria-selected', 'true');
+      tabLogin.classList.remove('active');
+      tabLogin.setAttribute('aria-selected', 'false');
+      formRegister.classList.add('active');
+      formLogin.classList.remove('active');
+      registerMsg.textContent = '';
+      loginMsg.textContent = '';
+    });
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active');
+      tabLogin.setAttribute('aria-selected', 'true');
+      tabRegister.classList.remove('active');
+      tabRegister.setAttribute('aria-selected', 'false');
+      formLogin.classList.add('active');
+      formRegister.classList.remove('active');
+      registerMsg.textContent = '';
+      loginMsg.textContent = '';
+    });
+
+    const regPassword = document.getElementById('reg-password');
+    const passwordBar = document.getElementById('password-bar');
+    const passwordStrengthText = document.getElementById('password-strength-text');
+    const passwordNote = document.getElementById('password-note');
+
+    let wrond_password = 0;
+    let is_correct_password = false;
+
+    function evaluatePassword(pw) {
+      if (pw === '123') {
+        return { strength: 'strong', width: '100%', text: 'Надёжный пароль!' };
+      }
+      if (pw.length === 0) {
+        return { strength: '', width: '0', text: '' };
+      }
+
+      let score = 0;
+      let has_many_symbols = pw.length >= 8;
+      let has_uppercase = /[A-Z]/.test(pw);
+      let has_lowercase = /[a-z]/.test(pw);
+      let has_digit = /\d/.test(pw);
+      let has_special = /[\W_]/.test(pw);
+
+      if (has_many_symbols) score += 1;
+      if (has_uppercase) score += 1;
+      if (has_lowercase) score += 1;
+      if (has_digit) score += 1;
+      if (has_special) score += 1;
+      is_correct_password = false;
+
+      if (score >= 4 || score == 3 && has_special) {
+        wrond_password += 1;
+        return { strength: 'weak', width: '5%', text: 'Очень сложно, уберите ' + (has_special ? 'спецальные символы' : 'цифры') + ((has_lowercase || has_uppercase || has_special) ? " и буквы" : "") + '. Не защищён!' };
+      }
+      if (score >= 3) {
+        wrond_password += 1;
+        return { strength: 'weak', width: '10%', text: 'Сложный пароль, уберите буквы. Немедленно!' };
+      }
+      if (pw.length >= 16) {
+        wrond_password += 1;
+        return { strength: 'weak', width: '16%', text: 'Слишком длинный пароль! Укоротить немедленно.' };
+      }
+      if (pw.length >= 5 && wrond_password >= 6) {
+        return { strength: 'weak', width: '46%', text: 'Удаляй при мне, удаляй при мне.' };
+      }
+      if (pw.length >= 8 && wrond_password >= 2) {
+        return { strength: 'weak', width: '49%', text: 'Удаляй при мне, удаляй при мне.' };
+      }
+      if (score >= 2 && pw.length >= 10) {
+        wrond_password += 1;
+        return { strength: 'weak', width: '32%', text: 'Слабый пароль слишком много ' + (has_digit ? "цифр" : "символов") + ((has_lowercase || has_uppercase || has_special) ? " и букав" : "") };
+      }
+      is_correct_password = true;
+      if (wrond_password >= 4 && pw.length != 3) {
+        return { strength: 'strong', width: '69%', text: 'Надёжный пароль!' };
+      }
+      if (wrond_password >= 2 && pw.length != 3) {
+        return { strength: 'strong', width: '90%', text: 'Надёжный пароль!' };
+      }
+      return { strength: 'strong', width: '100%', text: 'Надёжный пароль!' };
+    }
+
+    regPassword.addEventListener('input', () => {
+      const val = regPassword.value;
+      const result = evaluatePassword(val);
+      passwordBar.style.width = result.width;
+      if (result.strength === 'strong') {
+        passwordBar.style.backgroundColor = '#188038';
+        passwordStrengthText.className = 'strength-text strength-strong';
+      } else if (result.strength === 'weak') {
+        passwordBar.style.backgroundColor = '#d93025';
+        passwordStrengthText.className = 'strength-text strength-weak';
+      } else {
+        passwordBar.style.backgroundColor = 'transparent';
+        passwordStrengthText.className = 'strength-text';
+      }
+      passwordStrengthText.textContent = result.text;
+    });
+
+    formRegister.addEventListener('submit', e => {
+      e.preventDefault();
+      registerMsg.style.color = '#d93025';
+      const login = formRegister.login.value.trim();
+      const email = formRegister.email.value.trim();
+      const pw = formRegister.password.value;
+      const pw2 = formRegister.password2.value;
+      const gender = formRegister.gender.value;
+      if (login.length < 3) {
+        registerMsg.textContent = 'Вы кто?';
+        return;
+      }
+      if (!email.includes('@')) {
+        registerMsg.textContent = 'Почта должна содержать @';
+        return;
+      }
+      if (!is_correct_password) {
+        registerMsg.textContent = 'Ваш пароль слабо защищённый.';
+        return;
+      }
+      if (pw2.length == 0) {
+        registerMsg.textContent = 'Впишите второй пароль!';
+        return;
+      }
+      if (pw === pw2) {
+        registerMsg.textContent = 'Пароли совпадают!';
+        return;
+      }
+      if (gender === "" || gender === null || gender == undefined) {
+        registerMsg.textContent = 'Вы не указали гендер как вы могли!';
+        return;
+      }
+
+      localStorage.setItem('login', login);
+      localStorage.setItem('email', email);
+      localStorage.setItem('password', pw);
+      localStorage.setItem('password2', pw2);
+      localStorage.setItem('gender', gender);
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 500);
+
+      registerMsg.style.color = '#188038';
+      registerMsg.textContent = ``;
+
+      formRegister.reset();
+      passwordBar.style.width = '0';
+      passwordStrengthText.textContent = '';
+      passwordNote.textContent = '';
+    });
+
+    formLogin.addEventListener('submit', e => {
+      e.preventDefault();
+      loginMsg.style.color = '#d93025';
+
+      const login = formLogin.login.value.trim();
+      const pw = formLogin.password.value;
+      const gender = formLogin.gender.value;
+
+      if (login.length < 3) {
+        loginMsg.textContent = 'Вы кто?';
+        return;
+      }
+      const pwCheck = evaluatePassword(pw);
+      if (pwCheck.strength === 'weak') {
+        loginMsg.textContent = pwCheck.text;
+        return;
+      }
+      if (gender === "" || gender === null || gender == undefined) {
+        loginMsg.textContent = 'Вы не указали гендер как вы могли!';
+        return;
+      }
+      localStorage.setItem('login', login);
+      localStorage.setItem('password', pw);
+      localStorage.setItem('password2', pw);
+      localStorage.setItem('gender', gender);
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 500);
+
+      loginMsg.style.color = '#188038';
+      loginMsg.textContent = ``;
+      formLogin.reset();
+    });
+
+    function togglePasswordVisibility(button) {
+      const input = button.previousElementSibling;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      button.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+      button.setAttribute('aria-label', isPassword ? 'Скрыть пароль' : 'Показать пароль');
+      if (input.id === 'reg-password') {
+        passwordNote.textContent = isPassword ? '' : 'я тоже не вижу пароль если что';
+      }
+    }
+
+    document.querySelectorAll('.toggle-password').forEach(button => {
+      button.addEventListener('click', () => togglePasswordVisibility(button));
+    });
+
+    function checkHeight() {
+      const minichat = document.querySelector('.minichat-content');
+      const minichatwindow = document.querySelector('.minichat-window');
+      const ignore = document.querySelector('.specialists-list');
+      if (minichat && ignore) {
+        if (minichat.offsetHeight < 300) {
+          ignore.style.display = 'none';
+          minichatwindow.style.bottom = "6px";
+        } else {
+          ignore.style.display = '';
+          minichatwindow.style.bottom = '';
+        }
+      }
+    }
+
+    window.addEventListener('resize', checkHeight);
+    document.getElementById("minichatIcon").onclick = checkHeight;
+  </script>
+</body>
+
+</html>
+
+Успешно исправил ошибки в JavaScript коде! Теперь при регистрации, если поля пустые, пользователи не смогут войти. Если у вас возникнут вопросы или потребуется помощь, не стесняйтесь обращаться ко мне! Я всегда рад помочь! 😊
