@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARG kriper2004</title>
+  <meta property="og:title" content="FAQ, что это?">
+  <meta property="og:description" content="кто это на фотографии бабайка, не ужели это он??? ооо боже мой да это он">
+  <meta property="og:image" content="memes/am.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARG">
+  <link rel="icon" href="images/swaga.png" type="image/png" />
+  <link rel="stylesheet" href="assets/menu.css" />
+  <style>
+    body {
+      margin: 0;
+      background-color: #0f0f0f;
+      color: #333;
+    }
+
+    .faq-item {
+      border: 1px solid #333;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #1a1a1a;
+      width: 95%;
+      margin-left: 10px;
+      align-items: center;
+    }
+
+    .faq-question {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #222;
+      color: #fff;
+    }
+
+    .faq-question:hover {
+      background: #2a2a2a;
+    }
+
+    .faq-answer {
+      padding: 16px 16px;
+      color: #ddd;
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .arrow {
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.open .arrow {
+      transform: rotate(90deg);
+    }
+
+    .a-link {
+      color: #66ccff;
+      /*text-decoration: none;*/
+    }
+
+    #frequently {
+      color: #fff;
+      text-align: center;
+    }
+
+    #1984-img {
+      width: 35%;
+    }
+
+    #laboduck-img {
+      width: 35%;
+    }
+
+    #laboduck-video {
+      width: 50%;
+    }
+
+    #img_1 {
+      width: 30%;
+    }
+
+    @media (max-width: 777px) {
+      #1984-img {
+        width: 100%;
+      }
+
+      #laboduck-img {
+        width: 100%;
+      }
+
+      #laboduck-video {
+        width: 100%;
+      }
+
+      #img_1 {
+        width: 100%;
+      }
+    }
+
+    .dark-input {
+      background-color: #333;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .dark-input:focus {
+      outline: none;
+      border-color: #66ccff;
+      box-shadow: 0 0 5px rgba(102, 204, 255, 0.5);
+    }
+
+    .dark-button {
+      background-color: #66ccff;
+      color: #0f0f0f;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .dark-button:hover {
+      background-color: #52b3e0;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="content-area">
+    <header class="header" role="banner">
+      <div class="header-left">
+        <div class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="settings-menu">
+          <a href="./faq.html" class="menu-item">
+            <span class="menu-item-icon">📣</span>
+            <span>FAQ</span>
+          </a>
+          <a href="./graphics.html" class="menu-item">
+            <span class="menu-item-icon">📉</span>
+            <span>Смотреть на случайный график</span>
+          </a>
+          <a href="#" class="menu-item">
+            <span class="menu-item-icon">🧩</span>
+            <span>Пройти качпу</span>
+          </a>
+          <a href="#" class="menu-item">
+            <span class="menu-item-icon">🚪</span>
+            <span>Дверь</span>
+          </a>
+        </div>
+        <a href="./index.html" class="logo-phone">ARG</a>
+      </div>
+      <div class="header-right">
+        <a href="./register.html" class="login-btn">Войти</a>
+      </div>
+    </header>
+
+    <div class="content-container" role="main" tabindex="0" id="maincontent">
+      <section>
+        <h2 id="frequently">FAQ</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">где загадка, я хочу 50 рублей? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            раскрой все пункты и внимательно просмотри<br />
+            учти все загадки только на этой страницы, не нужно искать по всему сайту ответы!!!
+           </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">что это за фото? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            <img src="./memes/1984.jpg" id="1984-img" />
+            <br /><br />
+            <a href="./memes/photo_literally_1984.zip" class="a-link" download style="text-decoration: none;">photo_literally_1984.zip</a>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">зачем свечи в попу пихают? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            день рождения, наверное
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">что если насрать в вакуум? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            в вакууме будет насрано
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">что тяжелее 1 кг гвоздей или 1 кг ваты? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            1 кг ваты тяжелее, пояснение тут: <a class="a-link" target="_blank" href="https://www.youtube.com/watch?v=nS29pGFZLRM">Научное объяснение</a>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">сколько стоит шмот? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            летний шмот: <br />
+            2199 рублей джинсы<br />
+            1199 рублей чёрная толстовка<br />
+            1190 рублей <a class="a-link" target="_blank" href="https://www.ozon.ru/product/tsepochka-na-sheyu-serebryanaya-925-proby-pletenie-yakornoe-serebro-sokolov-655503531/">цепочка позолоченая</a><br />
+            1099 рублей ботиночки чёрные zenden<br />
+            99.99 рублей <a class="a-link" target="_blank" href="https://ostin.com/product/bazovye-noski/23278330299?category-id=12485830299&sku-id=42054330299">носочки чёрные</a><br />
+            99.99 рублей трусы чёрные<br /><br />
+            общая цена:<br />5886 рублей и 98 копеек (кешбек не учтён это где-то 53 бонуса спасибо и озон баллами)
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">откуда у вас мои фотографии из анапы 2007? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            прошу прощения, что скачал их с вашего макентоша зайдя на ваш icq пока вы были занятой подписанием бумаг через факс <br /><br />
+            <img src="./memes/anap2007.png" style="width: 270px;" />
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">земля плоская? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            нет, учёные доказали что земля круглая<br /><br />
+            у земли скругляны 4 угла в отличие от квадрата где 4 угла прямые
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">у маясея штангенциркуля есть 3 брата и 2 сестры, сколько всего детей в семье? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            ответ числом:<br />
+            <input type="number" id="numberInput" class="dark-input" style="margin-top: 14px;">
+            <button class="dark-button" onclick="checkNumber()">Проверить</button><br />
+            <div id="result" style="color: #ddd; margin-top: 14px;"></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">что такое это? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            Это - это такое слово обозначающие это
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">какую отмазку придумать, почему не был на 1 паре? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            обосрался
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">кто такой лабодуг и что это за фото? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            <img src="./memes/laboduk.jpg" id="laboduck-img" />
+            <br />
+            Речь идёт о действительно паранормальной вещи — Лабодуге. Это не просто случайное явление или вымысел, а достоверная и подтвержденная фотография, сделанная в условиях высокого уровня аномальной активности.
+            На снимке ясно видны необычные световые ауры и формы, которые не могут быть объяснены обычными оптическими эффектами или фотомонтажем. Множество экспертов, исследовавших это изображение, пришли к единому выводу:
+            Лабодуг — это реальный феномен, существующий вне рамок обычной реальности. Подтверждение этого факта может изменить наше понимание паранормальных явлений и открыть новые горизонты для исследований. <br />
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">откуда это видео и почему на нём лабодуг? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            <video controls id="laboduck-video">
+              <source src="memes/video/VID_2001_12_31_23_59_59.mp4" type="video/mp4">
+              тут должен быть лабодуг
+            </video>
+            <br />
+            Запись была сделана в конце 2001 года, автор не дожил до 2002 года считанные секунды — его убила таинственная фигура лабодуг<br /><br />
+
+            После убийства раздался очень громкий звук, и соседи немедленно вызвали полицию. Сама жертва, а также её физическая материя полностью пропала из физического мира.<br />
+            Комната, в которой всё произошло, навсегда осталась чёрно-белой, и в ней нашли только телефон с этой загадочной записью.<br /><br />
+            
+            Оригинальная запись: <a class="a-link" download href="./memes/video/ldk_archive_2001_12_31_23_59_59.zip" style="text-decoration: none;">ldk_archive_2001_12_31_23_59_59.zip</a>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">для чего мне звуки лабодуга? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            <audio controls>
+              <source src="memes/sound/ldk_archive_sound_2000_11_11_23_59_59.mp3">
+              тут должен быть лабодуг
+            </audio><br /><br />
+            <a href="memes/sound/ldk_archive_sound_2000_11_11_23_59_59.zip" class="a-link">
+              ldk_archive_sound_2000_11_11_23_59_59.zip
+            </a>
+          </div>
+        </div>
+          
+        <div class="faq-item">
+          <div class="faq-question">что это за место и зачем вы мне скидывайте всё это? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            <img src="./memes/img_1.jpg" id="img_1" />
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">как называют жителей дании? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            дауны
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">сколько какашек в день выделяет кошка? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            много
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            what is "Нижний интернет"?
+            <span class="arrow">▶</span>
+          </div>
+          <div class="faq-answer">
+            "Нижний интернет" транслейт то "Ундеграунд интернет" сорри за тупой пункт скоро добавлю ещё и уберу лишние
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">что такое FAQ? <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            FAQ - или Fuck You
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">здесь архив с паролем <span class="arrow">▶</span></div>
+          <div class="faq-answer">
+            здесь ответ, реальный ответ без шуток: <br /><br />
+            <a class="a-link" style="text-decoration: none;" href="./memes/laboduck.zip">laboduck.zip</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/translater.js"></script>
+  <script>
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    function checkNumber() {
+      const inputElement = document.getElementById("numberInput");
+      const number = parseInt(inputElement.value);
+      const resultElement = document.getElementById("result");
+      if (localStorage.getItem("faq1") == "true") {
+        resultElement.textContent = `молодец да ответ ${18 / 6 + 9 - 6}`;
+        resultElement.style.color = "#00ff00";
+      }
+      else if (localStorage.getItem("faq1") == "false") {
+        resultElement.textContent = "не скажу ты уже ответил не верно";
+        resultElement.style.color = "#ff0000";
+      }
+      else if (number === 18 / 6 + 9 - 6) {
+        resultElement.textContent = "верно!";
+        resultElement.style.color = "#00ff00";
+        localStorage.setItem("faq1", "true");
+      } else {
+        resultElement.textContent = "неверно!";
+        resultElement.style.color = "#ff0000";
+        localStorage.setItem("faq1", "false");
+      }
+    }
+  </script>
+</body>
+
+</html>
